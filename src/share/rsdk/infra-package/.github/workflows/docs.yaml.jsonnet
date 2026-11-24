@@ -79,7 +79,7 @@ function(
                     },
                     {
                         name: "Install Nix",
-                        uses: "cachix/install-nix-action@v31",
+                        uses: "cachix/install-nix-action@v32",
                     },
                     {
                         name: "Use cachix",
