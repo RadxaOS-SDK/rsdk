@@ -83,7 +83,7 @@ function(
                     },
                     {
                         name: "Use cachix",
-                        uses: "cachix/cachix-action@v17",
+                        uses: "cachix/cachix-action@v18",
                         with: {
                             name: "devenv",
                         },
