@@ -90,7 +90,8 @@ else
             // Radxa
             "radxa-firmware",
             "radxa-udev",
-            "rsetup-config-first-boot",
+            # use "rsetup-config-first-boot" for legacy noninteractive setup
+            "radxa-oobe",
         ],
 
         "essential-hooks"+:
