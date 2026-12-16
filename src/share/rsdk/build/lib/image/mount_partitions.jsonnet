@@ -17,10 +17,9 @@ else
 
 local mount_root_partition(rootfs_type, root_part_num) =
 |||
-    mount-options %(options)s /dev/sda%(root_part_num)d /
+    mount-options defaults /dev/sda%(root_part_num)d /
 ||| % {
     root_part_num: root_part_num,
-    options: (if rootfs_type == "btrfs" then "compress=zstd" else "defaults"),
 };
 
 function(efi, rootfs_type, root_part_num)

@@ -25,7 +25,7 @@ function(
     create_efi_part = (partition_table_type == "gpt"),
     efi_boot = (firmware_type == "edk2" && create_efi_part),
     rootfs_type = (if efi_boot then "btrfs" else "ext4"),
-    image_size = (if rootfs_type == "btrfs" then "5G" else "10G"),
+    image_size = "10G",
     root_part_num = (if create_efi_part then 3 else 2),
 )
     create_image(output, sector_size, image_size) +
