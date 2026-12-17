@@ -23,7 +23,6 @@ function(suite,
             "accountwizard",
             "ark",
             "bluedevil",
-            "dragonplayer",
             "gwenview",
             "kamera",
             "kcalc",
@@ -50,6 +49,18 @@ function(suite,
             "yakuake",
             "xdg-desktop-portal-kde",
         ] +
+
+(if suite == "trixie"
+then
+        // Debian 13 no longer provides Dragon Player, use Clapper instead.
+        [
+            "clapper",
+        ]
+else
+        [
+            "dragonplayer",
+        ]
+) +
 
 (if suite != "trixie"
 then
