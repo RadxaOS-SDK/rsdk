@@ -23,7 +23,6 @@ function(suite,
             "accountwizard",
             "ark",
             "bluedevil",
-            "dragonplayer",
             "gwenview",
             "kamera",
             "kcalc",
@@ -50,6 +49,19 @@ function(suite,
             "yakuake",
             "xdg-desktop-portal-kde",
         ] +
+
+(if suite == "trixie"
+then
+        // Dragon Player uses Phonon, which has no GStreamer backend with Qt 6
+        // on Debian 13. Use the GStreamer-based Parole player instead.
+        [
+            "parole",
+        ]
+else
+        [
+            "dragonplayer",
+        ]
+) +
 
 (if suite != "trixie"
 then
