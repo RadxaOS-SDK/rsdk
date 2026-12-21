@@ -9,10 +9,6 @@
         "soc_list": [
             "a311d",
             "s905y2"
-        ],
-        "soc_specific_repo": [
-            "a311d",
-            "s905y2"
         ]
     },
     {
@@ -43,24 +39,6 @@
             "rk3588s",
             "rk3588s2",
             "rk3588"
-        ],
-        "soc_specific_repo": [
-            "rk3308",
-            "rk3308bs",
-            "rk3328",
-            "rk3399t",
-            "rk3399",
-            "op1",
-            "rk3399pro",
-            "rk3528",
-            "rk3528a",
-            "rk3566",
-            "rk3566t",
-            "rk3568",
-            "rk3576",
-            "rk3582",
-            "rk3588s2",
-            "rk3588"
         ]
     },
     {
@@ -71,9 +49,6 @@
             "bookworm"
         ],
         "soc_list": [
-            "cd8180"
-        ],
-        "soc_specific_repo": [
             "cd8180"
         ]
     },
@@ -88,10 +63,6 @@
         "soc_list": [
             "a527",
             "a733"
-        ],
-        "soc_specific_repo": [
-            "a527",
-            "a733"
         ]
     },
     {
@@ -104,11 +75,6 @@
             "trixie"
         ],
         "soc_list": [
-            "qcs6490",
-            "qcs9075",
-            "sc8280xp"
-        ],
-        "soc_specific_repo": [
             "qcs6490",
             "qcs9075",
             "sc8280xp"
