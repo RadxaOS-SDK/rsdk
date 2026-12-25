@@ -1,5 +1,6 @@
 function(
     devcontainer_image,
+    devenv_flake,
 ) std.manifestJson({
     "customizations": {
         "vscode": {
@@ -24,10 +25,10 @@ function(
                 // "substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://devenv.cachix.org https://cache.nixos.org",
                 "trusted-users = root vscode"
             ],
+            "flakeUri": devenv_flake,
             "packages": [
                 "cachix",
-                "direnv",
-                "devenv"
+                "direnv"
             ],
             "useAttributePath": true,
             "version": "latest"

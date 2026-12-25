@@ -61,7 +61,9 @@ jobs:
         with:
           name: devenv
       - name: Install devenv.sh
-        run: nix profile install nixpkgs#devenv
+        run: |
+          rev=$(jq -er '.nodes["nixpkgs-src"].locked.rev' devenv.lock)
+          nix profile add "github:NixOS/nixpkgs/$rev#devenv"
       - name: Build
         run: |
           devenv shell mdbook build

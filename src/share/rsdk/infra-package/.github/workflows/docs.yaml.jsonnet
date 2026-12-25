@@ -1,5 +1,6 @@
 function(
     target,
+    devenv_flake,
 ) std.manifestYamlDoc(
     {
         name: "Deploy documentation",
@@ -90,7 +91,7 @@ function(
                     },
                     {
                         name: "Install devenv.sh",
-                        run: "nix profile install nixpkgs#devenv",
+                        run: "nix profile add " + devenv_flake,
                     },
                     {
                         name: "Build",
