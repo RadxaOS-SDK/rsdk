@@ -68,7 +68,7 @@ function() std.manifestYamlDoc(
                                 git switch -c main || true
                                 make dch
                                 make test deb
-                                git reset --hard HEAD~1
+                                git reset --hard --recurse-submodules HEAD~1
                                 rm ../*.deb
                             |||,
                         },
