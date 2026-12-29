@@ -18,10 +18,11 @@
   "features": {
     "ghcr.io/devcontainers/features/nix:1": {
       "version": "latest",
+      // The workspace isn't mounted at build time. Keep this in sync with devenv.lock's nixpkgs-src.
+      "flakeUri": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#devenv",
       "packages": [
         "cachix",
-        "direnv",
-        "devenv"
+        "direnv"
       ],
       "useAttributePath": true,
       "extraNixConfig": [

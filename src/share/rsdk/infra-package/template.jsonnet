@@ -18,6 +18,10 @@ local control_u_boot = import "debian/control.u-boot.jsonnet";
 local control = import "debian/control.jsonnet";
 local devcontainer_json = import ".devcontainer/devcontainer.jsonnet";
 
+// Bootstrap the CLI from the same Nixpkgs revision as the shell, before devenv reads its lock.
+local nixpkgs_src = (import "devenv.lock").nodes["nixpkgs-src"].locked;
+local devenv_flake = "github:%(owner)s/%(repo)s/%(rev)s#devenv" % nixpkgs_src;
+
 function(
     target,
     build_org,
@@ -31,12 +35,12 @@ function(
     ".direnv/.gitignore": importstr ".direnv/.gitignore",
     ".devcontainer/.devenv/.gitignore": importstr ".devcontainer/.devenv/.gitignore",
     ".devcontainer/.direnv/.gitignore": importstr ".devcontainer/.direnv/.gitignore",
-    ".devcontainer/devcontainer.json": devcontainer_json(devcontainer_image),
+    ".devcontainer/devcontainer.json": devcontainer_json(devcontainer_image, devenv_flake),
     ".devcontainer/devcontainer-lock.json": importstr ".devcontainer/devcontainer-lock.json",
     ".github/dependabot.yaml": dependabot_yaml(),
     ".github/workflows/dependabot.yaml": dependabot_workflow(),
     ".github/workflows/dependabot_rebase.yaml": dependabot_rebase(),
-    ".github/workflows/docs.yaml": docs_yaml(target),
+    ".github/workflows/docs.yaml": docs_yaml(target, devenv_flake),
     ".github/workflows/new_version.yaml": new_version_yaml(),
     ".github/workflows/release.yaml": release_yaml(),
     ".github/workflows/check_linked_issue.yaml": check_linked_issue_yaml(),

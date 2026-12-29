@@ -127,9 +127,17 @@ SCRIPT_DIR="$(dirname "$(realpath "$0")")"
 # shellcheck source=src/lib/rsdk/utils.sh
 source "$SCRIPT_DIR/../../lib/rsdk/utils.sh"
 
-# devcontainer.json's `packages` field is broken
-nix profile remove cachix direnv devenv || true
-nix profile add nixpkgs#cachix nixpkgs#direnv nixpkgs#devenv
+# Repair missing feature packages without replacing the devcontainer's pinned devenv.
+for package in cachix direnv devenv; do
+	if ! command -v "$package" &>/dev/null; then
+		nixpkgs=nixpkgs
+		if [[ -f "$SCRIPT_DIR/../../../devenv.lock" ]]; then
+			nixpkgs="github:NixOS/nixpkgs/$(jq -er '.nodes["nixpkgs-src"].locked.rev' "$SCRIPT_DIR/../../../devenv.lock")"
+		fi
+		nix profile remove "$package" || true
+		nix profile add "$nixpkgs#$package"
+	fi
+done
 
 if ! command -v direnv || ! command -v devenv; then
 	broken_nix_store

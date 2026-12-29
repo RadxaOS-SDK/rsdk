@@ -5,16 +5,16 @@ Subject: [PATCH] feat: Radxa common kernel config
 
 Signed-off-by: ZHANG Yuntian <yt@radxa.com>
 ---
- src/arch/arm64/configs/radxa.config | 1132 +++++++++++++++++++++++++++
- 1 file changed, 1132 insertions(+)
+ src/arch/arm64/configs/radxa.config | 1141 +++++++++++++++++++++++++++
+ 1 file changed, 1141 insertions(+)
  create mode 100644 src/arch/arm64/configs/radxa.config
 
 diff --git a/src/arch/arm64/configs/radxa.config b/src/arch/arm64/configs/radxa.config
 new file mode 100644
-index 000000000000..f5bca1bdaf69
+index 0000000..82785bb
 --- /dev/null
 +++ b/src/arch/arm64/configs/radxa.config
-@@ -0,0 +1,1132 @@
+@@ -0,0 +1,1141 @@
 +# Enable FPDT on supported platforms
 +CONFIG_ACPI_FPDT=y
 +
@@ -142,6 +142,7 @@ index 000000000000..f5bca1bdaf69
 +CONFIG_NF_CONNTRACK_PROCFS=y
 +CONFIG_NF_NAT_IPV6=y
 +CONFIG_NF_NAT_MASQUERADE_IPV6=y
++CONFIG_IP6_NF_IPTABLES=m
 +CONFIG_IP6_NF_NAT=y
 +CONFIG_IP6_NF_TARGET_MASQUERADE=y
 +CONFIG_IP6_NF_TARGET_NPT=y
@@ -731,6 +732,8 @@ index 000000000000..f5bca1bdaf69
 +# Enable memory management features
 +CONFIG_COMPACTION=y
 +CONFIG_BALLOON_COMPACTION=y
++CONFIG_TRANSPARENT_HUGEPAGE=y
++CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
 +CONFIG_KSM=y
 +
 +# Enable devfreq and cpufreq
@@ -865,6 +868,12 @@ index 000000000000..f5bca1bdaf69
 +## Enable Microchip MCP251x driver
 +CONFIG_CAN_MCP251X=m
 +CONFIG_CAN_MCP251XFD=m
++
++## Enable gs_usb USB-CAN adapters
++CONFIG_CAN=m
++CONFIG_CAN_RAW=m
++CONFIG_CAN_DEV=m
++CONFIG_CAN_GS_USB=m
 +
 +## Enable USB printer driver
 +CONFIG_USB_PRINTER=m
